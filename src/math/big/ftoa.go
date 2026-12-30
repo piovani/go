@@ -468,7 +468,7 @@ func (x *Float) Format(s fmt.State, format rune) {
 	}
 
 	switch format {
-	case 'e', 'E', 'f', 'b', 'p', 'x':
+	case 'e', 'E', 'f', 'b', 'p':
 		// nothing to do
 	case 'F':
 		// (*Float).Text doesn't support 'F'; handle like 'f'
@@ -477,7 +477,7 @@ func (x *Float) Format(s fmt.State, format rune) {
 		// handle like 'g'
 		format = 'g'
 		fallthrough
-	case 'g', 'G':
+	case 'g', 'G', 'x':
 		if !hasPrec {
 			prec = -1 // default precision for 'g', 'G'
 		}
