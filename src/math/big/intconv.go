@@ -156,6 +156,10 @@ func (x *Int) Format(s fmt.State, ch rune) {
 		}
 	}
 
+	if prefix == "0" && (zeros > 0 || digits[0] == '0') {
+		prefix = ""
+	}
+
 	// determine field pad from width: the least number of characters to output
 	length := len(sign) + len(prefix) + zeros + len(digits)
 	if width, widthSet := s.Width(); widthSet && length < width { // pad as specified
